@@ -1,0 +1,97 @@
+<odoo>
+  <record id="view_inventory_tree" model="ir.ui.view">
+    <field name="name">inventory.inventory.tree</field>
+    <field name="model">inventory.inventory</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="title" />
+        <field name="avg_value" />
+        <field name="min_value" />
+        <field name="max_value" />
+      </tree>
+    </field>
+  </record>
+
+  <record id="view_inventory_form" model="ir.ui.view">
+    <field name="name">inventory.inventory.form</field>
+    <field name="model">inventory.inventory</field>
+    <field name="arch" type="xml">
+      <form string="Inventory">
+        <sheet>
+          <group>
+            <field name="title" />
+            <field name="avg_value" />
+            <field name="min_value" />
+            <field name="max_value" />
+          </group>
+          <group>
+            <field name="popular_values_list" readonly="1" />
+          </group>
+          <group>
+            <field name="fields_table" readonly="1" />
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_inventory" model="ir.actions.act_window">
+    <field name="name">Inventories</field>
+    <field name="res_model">inventory.inventory</field>
+    <field name="view_mode">tree,form</field>
+    <field name="help" type="html">
+      <p class="o_view_nocontent_smiling_face">
+        Click here to view imported inventory data.
+      </p>
+    </field>
+  </record>
+
+  <menuitem
+    id="inventory_menu_root"
+    name="Inventory Viewer"
+    sequence="10"
+    groups="base.group_user" />
+
+  <menuitem
+    id="inventory_menu"
+    name="Inventories"
+    parent="inventory_menu_root"
+    action="action_inventory"
+    sequence="20"
+    groups="base.group_user" />
+
+  <record id="view_import_data_form" model="ir.ui.view">
+    <field name="name">inventory.import_data.form</field>
+    <field name="model">inventory.import_data</field>
+    <field name="arch" type="xml">
+      <form string="API Token">
+        <sheet>
+          <group>
+            <field name="token" />
+          </group>
+          <footer>
+            <button name="import_data_call"
+              type="object"
+              string="Import"
+              class="btn-primary"
+            />
+            <button special="cancel" string="Cancel" class="btn-secondary" />
+          </footer>
+        </sheet>
+      </form>
+    </field>
+  </record>
+
+  <record id="action_import_data_form" model="ir.actions.act_window">
+    <field name="name">Import data</field>
+    <field name="res_model">inventory.import_data</field>
+    <field name="view_mode">form</field>
+    <field name="target">new</field>
+  </record>
+
+  <menuitem id="menu_token_manager"
+    name="Import data"
+    parent="inventory_menu_root"
+    action="action_import_data_form"
+    sequence="100" />
+</odoo>
